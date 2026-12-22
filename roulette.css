@@ -1,0 +1,195 @@
+.roulette {
+  --brass: #eac283;
+  --ink: #100f17;
+  --hair: #d6aa695c;
+  --pad: clamp(14px,4vmin,60px);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #fff1d8;
+  text-align: center;
+  font: 16px var(--sans, "Avenir Next", sans-serif);
+  background:
+    radial-gradient(ellipse at 30% 40%,transparent 10%,#040613ba 93%),
+    repeating-linear-gradient(65deg,#efdbab05 0 1px,transparent 1px 3px),
+    radial-gradient(ellipse at 28% 44%, #176553 0, #07362f 53%, #052123 100%);
+  padding: max(var(--pad),env(safe-area-inset-top)) max(var(--pad),env(safe-area-inset-right)) max(var(--pad),env(safe-area-inset-bottom)) max(var(--pad),env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  box-shadow: inset 0 0 0 5px var(--ink), inset 0 0 0 6px #987241, inset 0 0 0 9px var(--ink), inset 0 0 0 10px #714d2c;
+}
+.roulette, .roulette * {box-sizing: border-box}
+.roulette button {
+  position: relative;
+  appearance: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font: 500 15px var(--sans, "Avenir Next", sans-serif);
+  letter-spacing: .03em;
+  background: #03121470;
+  color: inherit;
+  border: 1px solid var(--hair);
+  border-radius: 1px;
+  text-transform: capitalize;
+  touch-action: manipulation;
+  padding: 0;
+}
+.roulette button:focus-visible {outline: 2px solid #fff6d9; outline-offset: 3px; z-index: 2}
+.roulette button:disabled {opacity: .65; cursor: default}
+.roulette button[aria-pressed=true] {border-color: #ffdc96; box-shadow: inset 0 0 0 3px #170e0890, inset 0 0 0 4px #edbf72}
+.roulette header {
+  flex: none;
+  margin: 0 auto;
+  width: min(1300px, 100%);
+  display: flex;
+  gap: clamp(12px, 3vw, 50px);
+  align-items: center;
+  padding: 0 0 clamp(10px,2vh,24px);
+  border-bottom: 1px solid var(--hair);
+}
+.roulette h2 {
+  color: var(--brass);
+  margin: 0 auto 0 0;
+  font: 400 clamp(26px,5.2vmin,58px)/1.1 var(--display, Georgia, serif);
+  letter-spacing: .04em;
+}
+.roulette .rt-leave {
+  color: var(--brass);
+  text-transform: none;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+.roulette .rt-bank {display: flex; align-items: center; gap: .25em; font-size: 15px}
+.roulette .rt-bank i {
+  width: 1.1em;
+  height: 1.1em;
+  background: linear-gradient(145deg,#ffe8a1,#bb7432);
+  border: 1px solid var(--brass);
+  box-shadow: inset 0 0 0 2px #88511f;
+  border-radius: 50%;
+  margin-right: .35em;
+}
+.roulette .rt-game {
+  flex: 1 0 auto;
+  display: grid;
+  width: min(1260px,100%);
+  margin: auto;
+  grid-template-columns: 1.18fr 1fr;
+  gap: 5vw;
+  align-items: center;
+  justify-items: center;
+  padding: 12px 0;
+}
+.roulette .rt-panel {width: 100%; max-width: 520px}
+.roulette .rt-art {
+  width: min(100%,73vh);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ba9f61 64%, #211008 65%, #301910 68%, transparent 69%);
+  filter: drop-shadow(0 16px 18px #010305ad);
+}
+.roulette .rt-wheel {display: block; width: 100%; height: auto; overflow: visible}
+.roulette .rt-label, .roulette .rt-talk div {
+  color: var(--brass);
+  text-transform: uppercase;
+  letter-spacing: .22em;
+  font-size: clamp(11px,1.45vmin,14px);
+  font-weight: 600;
+}
+.roulette .rt-talk p {
+  margin: .45em 0 1.2em;
+  font: italic 400 clamp(19px,3vmin,32px)/1.25 var(--display,Georgia,serif);
+  text-wrap: balance;
+  min-height: 2.5em;
+  display: grid;
+  place-items: center;
+}
+.roulette .rt-label {display: flex; gap: 1.25em; align-items: center; margin-bottom: 14px}
+.roulette .rt-label::before, .roulette .rt-label::after {content: ""; flex: 1; height: 1px; background: var(--hair)}
+.roulette .rt-outside {display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px}
+.roulette .rt-outside button {height: clamp(44px,7vh,72px); font: 400 clamp(17px,2.6vmin,24px) var(--display,Georgia,serif)}
+.roulette .rt-red {background: linear-gradient(#9d2231,#671221)}
+.roulette .rt-black {background: linear-gradient(#191722,#080813)}
+.roulette .rt-green {background: #006247}
+.roulette .rt-any {
+  width: 100%;
+  margin-top: 6px;
+  height: clamp(36px,5.4vh,50px);
+  text-transform: none;
+  display: flex;
+  gap: 1em;
+  justify-content: center;
+}
+.roulette .rt-any span {color: var(--brass); font-size: 12px}
+.roulette .rt-grid:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  margin-top: 6px;
+}
+.roulette .rt-grid button {height: clamp(32px,4.2vh,44px); font-size: 14px}
+.roulette .rt-grid .rt-green {grid-row: span 4; height: auto}
+.roulette .rt-actions, .roulette .rt-stack {display: flex; gap: clamp(8px,1.3vw,18px); align-items: center}
+.roulette .rt-actions {margin-top: clamp(14px,3.7vh,40px)}
+.roulette .rt-stack button {
+  width: clamp(42px,6vmin,64px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font: 600 20px var(--display,Georgia,serif);
+  color: var(--brass);
+  background:
+    radial-gradient(#221b1b 54%,transparent 56%),
+    repeating-conic-gradient(#ba894b 0deg 12deg,#37241b 12deg 30deg);
+}
+.roulette .rt-stack button[aria-pressed=true] {
+  background: radial-gradient(#ffda91 54%,transparent 56%),repeating-conic-gradient(#ffedb1 0deg 12deg,#9e5f28 12deg 30deg);
+  color: var(--ink);
+  box-shadow: 0 0 0 2px #011b19,0 0 0 3px var(--brass);
+}
+.roulette .rt-spin {
+  flex: 1;
+  height: clamp(46px,7vmin,64px);
+  font: 600 clamp(14px,2vmin,19px) var(--sans,"Avenir Next",sans-serif);
+  color: var(--ink);
+  background: linear-gradient(120deg,#c58842,#ffe5ab 47%,#cc924e);
+  box-shadow: inset 0 0 0 3px #f8df9a,inset 0 0 0 4px #8f531e;
+}
+@media (hover:hover) {
+  .roulette button:enabled:hover {filter: brightness(1.28); border-color: var(--brass)}
+}
+@media (orientation:portrait), (max-width:660px) and (min-height:520px) {
+  .roulette .rt-game {grid-template-columns: 1fr; gap: 2vh; align-content: center}
+  .roulette .rt-art {width: min(84vw,43vh)}
+  .roulette .rt-talk p {margin-bottom: .6em; min-height: 1.25em}
+  .roulette .rt-actions {margin-top: 2vh}
+  .roulette .rt-label {margin-bottom: 9px}
+  .roulette .rt-panel:has(.rt-grid:not([hidden])) .rt-label {display: none}
+  .roulette .rt-game:has(.rt-grid:not([hidden])) .rt-art {width: 24vh}
+}
+@media (max-width:520px) {
+  .roulette header {gap: 10px}
+  .roulette .rt-bank, .roulette .rt-leave {font-size: 12px}
+  .roulette .rt-leave {padding: 8px}
+  .roulette .rt-bank i {display:none}
+  .roulette .rt-any {font-size: 14px}
+  .roulette .rt-grid button {font-size: 13px}
+}
+@media (max-height:540px) and (orientation:landscape) {
+  .roulette .rt-game {grid-template-columns: .85fr 1fr; gap: 3vw; padding: 5px 0}
+  .roulette .rt-label {display:none}
+  .roulette header {padding-bottom: 5px}
+  .roulette .rt-talk p {margin: .35em 0 .55em; min-height: 1.25em; font-size: 17px}
+  .roulette .rt-outside button {height: 38px}
+  .roulette .rt-actions {margin-top: 10px}
+  .roulette .rt-panel:has(.rt-grid:not([hidden])) :is(.rt-talk,.rt-outside,.rt-actions) {display:none}
+  .roulette .rt-grid button {height: 37px}
+  .roulette .rt-grid .rt-green {height: auto}
+}
+@media (max-height:670px) and (orientation:portrait) {
+  .roulette .rt-art {width: min(79vw,36vh)}
+  .roulette .rt-talk p {font-size: 16px}
+  .roulette .rt-label {display: none}
+  .roulette .rt-game {padding: 5px 0}
+  .roulette .rt-game:has(.rt-grid:not([hidden])) .rt-art {width: 18vh}
+}

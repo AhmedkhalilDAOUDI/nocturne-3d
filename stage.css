@@ -1,0 +1,45 @@
+/* Additions for the 3D edition. The shared look lives in nocturne.css. */
+#stage{position:absolute;inset:0;z-index:0;touch-action:none;cursor:grab;outline:none}
+#stage:active{cursor:grabbing}
+#title,#hall,#view{background:none;z-index:1;pointer-events:none}
+#title button,#view button{pointer-events:auto}
+#panel,#shade,#table{z-index:5}
+#toast{z-index:20}
+#seatTools{z-index:2;pointer-events:none}
+#seatTools button{pointer-events:auto}
+#title:before{background:radial-gradient(ellipse 34% 20% at 50% 27%,#0103226e,transparent),linear-gradient(transparent 56%,#02030c21 67%,#020410bd 89%,#02030cf2)}
+.brand{top:6%}
+.pick{pointer-events:none}
+#hud:before{z-index:-1}
+#spots{overflow:hidden}
+.spot{left:0;top:0;width:44px;height:44px;min-width:0;min-height:0;margin:-22px 0 0 -22px;will-change:transform}
+.spot:before{top:0}
+.spot>i,.spot>.label{top:50%}
+#action{cursor:pointer}
+#location{pointer-events:auto}
+.window-trim{pointer-events:none}
+#panel.scene{pointer-events:none;place-items:center end;padding-right:max(var(--edge),4vw);background:linear-gradient(270deg,#03040fb0,transparent 62%)}
+#panel.scene .box{pointer-events:auto;display:block;width:min(560px,46vw);background:linear-gradient(150deg,#15172af0,#080916f2 65%,#160f19f0)}
+.personEntry img{display:block;width:clamp(50px,10vh,85px);flex:none;aspect-ratio:1;border:1px solid var(--line)}
+.entry img{aspect-ratio:2}
+/* The wheel and the piano are in the room behind these panels. */
+.roulette{background:linear-gradient(90deg,transparent 46%,#04140fd9 62%,#04140ff0)}
+.roulette .rt-art{background:none;filter:none}
+.roulette .rt-wheel{opacity:0}
+.piano{background:linear-gradient(transparent 0 36%,#0c0a10 45%)}
+.piano .pn-room{background:none;place-items:end end;padding-right:5vw}
+.piano .pn-room::before{display:none}
+.piano .pn-paper{width:min(46vh,34vw);height:74%}
+.piano h2{font-size:min(4.4vh,3.2vw)}
+#loading{position:absolute;inset:0;z-index:40;background:radial-gradient(ellipse at 50% 45%,#10132c,#04050d 70%);display:grid;place-content:center;justify-items:center;gap:26px;color:var(--gold)}
+#loading svg{width:min(52vw,560px)}
+#loading i{display:block;width:min(40vw,300px);height:2px;background:linear-gradient(90deg,var(--gold) calc(var(--done,0)*100%),#eac28333 0)}
+#loading p{font:500 12px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-align:center;max-width:80vw}
+@media(max-aspect-ratio:899/1000){.brand{top:9%}.pick button{height:40%}.choose{top:auto;bottom:-6%}}
+@media(max-width:760px),(max-aspect-ratio:105/100){
+  #panel.scene{place-items:end center;padding:10px;background:linear-gradient(transparent 40%,#03040fd0)}
+  #panel.scene .box{width:min(520px,100%);max-height:56vh;overflow:auto}
+  .roulette{background:linear-gradient(transparent 30%,#04140fe0 52%,#04140ff5)}
+  .piano .pn-paper{width:62vw}
+}
+#game:has(#panel.scene) #spots{display:none}
